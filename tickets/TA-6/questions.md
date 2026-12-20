@@ -36,7 +36,9 @@ Asked by AI agent on 2026-12-20 16:25 UTC:
 
 Where should the 8 trip pictures come from? Free-licence photos (for example Unsplash) stored in the repo with credits (planned), our own illustrations, or pictures Trailmates supplies?
 
-_Not answered yet._
+**Answer** by Asha Verma on 2026-12-20 16:27 UTC:
+
+use free licence photos
 
 ## 5. For the Architect
 
