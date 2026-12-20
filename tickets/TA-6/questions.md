@@ -48,4 +48,6 @@ Asked by AI agent on 2026-12-20 16:25 UTC:
 
 Where will the site be hosted, and will it be at the root of a domain or under a sub-path (for example GitHub Pages under the repo name)? The plan assumes the root. A sub-path means changing the Vite and router base settings, and links that go straight to a trip page need a fallback on the host.
 
-_Not answered yet._
+**Answer** by Asha Verma on 2026-12-20 16:30 UTC:
+
+GitHub Pages, it will be at root domain
