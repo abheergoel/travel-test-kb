@@ -26,7 +26,9 @@ Asked by AI agent on 2026-12-20 16:25 UTC:
 
 Are there exact colour values and fonts for the Christmas look? The plan assumes pine #1F4D3A, cranberry #A4243B, snow #FAF8F3, gold #D4A64A and night blue #14213D, with Fraunces for headings and Inter for body text. Gold is used only for accents and on dark backgrounds, because gold text on snow white is hard to read.
 
-_Not answered yet._
+**Answer** by Asha Verma on 2026-12-20 16:27 UTC:
+
+Use whatever you assume
 
 ## 4. For the Designer
 
