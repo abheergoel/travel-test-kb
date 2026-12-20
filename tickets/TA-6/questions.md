@@ -18,7 +18,9 @@ Asked by AI agent on 2026-12-20 16:25 UTC:
 
 The criterion says the four pages open from the header, but a trip's details page needs a chosen trip. Is it fine for the header to link to Home, Trips and Enquire, with trip details opening from the trip cards? That is the plan.
 
-_Not answered yet._
+**Answer** by Asha Verma on 2026-12-20 16:29 UTC:
+
+it is fine for the header to link to Home, Trips and Enquire, with trip details opening from the trip cards
 
 ## 3. For the Designer
 
