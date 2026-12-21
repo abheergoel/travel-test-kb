@@ -1,37 +1,75 @@
 # Research: TA-18 Snowfall background across the website
 
-## What the repositories hold today
+_Second run. On the first run TA-6 was missing. It has now landed in `travel-test-app/web/`, so this file is rewritten with real paths._
 
-- `travel-test-app` has one file, `README.md` ("sf-101 … a test repozitory to connect app with github"). There is **no `web/` folder**, no `package.json`, no pages, no styles and no tests.
-- `travel-test-kb` has `README.md` (a title only) and `tickets/TA-18/questions.md` ("No questions yet"). It records no conventions, no design tokens and no earlier decisions.
-- Searching both repositories for "TA-6" and "web" finds nothing besides this ticket's own folder.
+## The app today (TA-6)
 
-## What this means
+- React 19, React Router 7, Vite 8, TypeScript 6 (`web/package.json`). Scripts:
+  - `build`: `tsc -b && vite build`
+  - `test`: `vitest run`
+  - `lint`: `eslint .`
+- No animation, canvas or particle library. No state library. Styling is CSS Modules per component, plus `src/styles/global.css` and `src/styles/tokens.css`.
+- Entry: `src/main.tsx` renders `<RouterProvider>` inside `<StrictMode>`. In development StrictMode runs every effect twice, so effect cleanup must be complete.
 
-- The ticket "builds on TA-6 (the website set-up and its Christmas colours)". None of TA-6 is on this checkout. It may be unmerged, on another branch, or not built yet. **Unknown.**
-- Because of that, I can't cite the router, the root layout, the colour tokens, the test set-up or the build tooling. The plan names the files TA-6 is expected to provide and marks them as assumptions.
-- What I assume TA-6 delivers. It must be checked before building:
-  - A React single-page app in `web/`, built with `npm run build` (the ticket names that command). Probably Vite and TypeScript.
-  - One root layout or app shell that wraps every route: Home, Trips, a trip's page, Enquire and the "Lost in the snow" (not-found) page.
-  - A night-blue page background, set as a CSS custom property or theme token (the "Christmas colours").
-  - A unit test runner, probably Vitest with Testing Library and jsdom.
+### Routes and the one shared layout
+
+- `src/routes.tsx`: one parent route `/` with `element: <Layout />`. Its children are Home (index), `trips`, `trips/:slug`, `enquire` and `*` (`NotFoundPage`, "Lost in the snow").
+- `src/router.test.tsx` shows that `/trips/no-such-trip` also shows "Lost in the snow", with the header still there. So it renders inside `Layout`.
+- `errorElement: <NotFoundPage />` sits on the parent route. When a page crashes, the not-found page renders **without** `Layout`, so there is no header and no snow. This is an edge case, not one of the five pages in the criteria.
+- `src/components/Layout.tsx`: `div.shell` > skip link, `<Header />`, `main#main` > `<Outlet />`, `<Footer />`, `<ScrollRestoration />`. This is the single place where a layer can be mounted for every page. It stays mounted across navigation.
+- `src/components/Layout.module.css`: `.shell` is a flex column with `min-height: 100vh`. It has no position, no z-index and no background. The skip link uses `position: absolute; z-index: 10`.
+
+### Colours: the page is cream, not night-blue
+
+- `src/styles/tokens.css` ("THE ONE PLACE for the Christmas look"):
+  - `--color-bg: var(--color-snow)` (#faf8f3, cream white)
+  - `--color-text: var(--color-night)` (#14213d)
+  - `--color-text-muted: var(--color-night-soft)` (#2b3a5c)
+  - links and secondary buttons use pine (#1f4d3a)
+  - `--color-on-dark: snow` is used on dark blocks
+- `global.css` paints `body` with `--color-bg`. **The site's page background is cream, not night-blue.** Night-blue appears only in opaque blocks:
+  - the footer (`Footer.module.css`, `--color-night`)
+  - the Home hero (`Page.module.css .hero`)
+  - the header is pine (`Header.module.css`)
+- The ticket says "over the site's night-blue background" and "soft white flakes". **On today's page, white flakes on cream would be all but invisible.** The ticket and the code disagree. This changes the plan (see `plan.md`, Risks, and the new question).
+- Opaque blocks hide anything behind them: the header, hero, footer, trip cards (`TripCard.module.css`, white surface), the Enquire form (`.form`, white surface) and the facts boxes. Snow placed behind the content shows only in the gaps between these blocks.
+- Text that sits directly on the page background includes the page `h1`s, `.lead` on Trips, the text on the trip page, the "Lost in the snow" section and the Enquire intro. Today it is night-blue on cream.
+
+### Rules the change must follow
+
+- `src/tokens.test.ts`:
+  - fails if any `.css` file other than `tokens.css` contains a raw colour (`#…`, `rgb(`, `hsl(`) or a raw `font-family`;
+  - fails if any `.tsx` contains `style={{`.
+  - So the flake colour must be a token, and the canvas cannot be sized or coloured with inline styles.
+- The `web/README.md` says the same: use tokens, never raw colours or sizes.
+- The breakpoint is 640px. Small screens are below it (`tokens.css` comment).
+- `global.css` already has a `prefers-reduced-motion: reduce` block that cuts every CSS animation and transition to 0.01ms. A CSS fade-in of the canvas is covered by it. The JS animation loop is not.
+
+### Tests
+
+- Vitest with jsdom. `vite.config.ts` sets `setupFiles: ['./src/test/setup.ts']` and `css.modules.classNameStrategy: 'non-scoped'`, so class names in tests are the literal names from the CSS file.
+- `src/test/setup.ts` imports jest-dom, stubs `window.scrollTo` (for `<ScrollRestoration/>`) and runs `cleanup` after each test.
+- `src/test/renderRoute.tsx` renders the real route list in a memory router. `router.test.tsx` and the page tests (`EnquirePage.test.tsx`, `TripDetailsPage.test.tsx`) all use it. **Every one of them renders `Layout`, so once the snow is mounted, every existing test mounts it too.**
+  - jsdom has no `window.matchMedia`. Calling it throws.
+  - jsdom's `HTMLCanvasElement.prototype.getContext` returns null and logs a "not implemented" error.
+  - So `setup.ts` needs global stubs, or the existing tests will break or get noisy.
+- ESLint uses `eslint-plugin-react-hooks` recommended, so effect dependencies are checked.
 
 ## Constraints from the ticket and the browser
 
-- **One layer for every page.** It has to be mounted once in the root layout, above the router outlet. That keeps it from restarting on each navigation, and the not-found route gets it too.
-- **Never blocks input.** The layer must take no pointer events. It must be hidden from assistive technology (it is decoration). It must sit below content in stacking order.
-- **No layout jump.** The layer must be out of the document flow (fixed position, full viewport). Then it adds nothing to layout shift.
-- **Performance.** One `<canvas>` with a `requestAnimationFrame` loop is the cheap choice. Hundreds of DOM or CSS-animated elements cost more. Further cost controls:
+- **One layer for every page**: mount it in `Layout`.
+- **Never blocks input**: the layer takes no pointer events, is `aria-hidden`, and stacks below the content.
+- **No layout jump**: the layer is `position: fixed`, so it is out of the flow. The fade-in uses opacity only.
+- **Performance**: one `<canvas>` and one `requestAnimationFrame` loop.
+  - Allocate flakes once.
   - Cap the device pixel ratio.
-  - Allocate flakes once, not per frame.
-  - Read scroll position in a passive listener, not in layout-forcing calls.
-- **Tab hidden.** Browsers already throttle `requestAnimationFrame` in hidden tabs. The ticket asks for an explicit pause, and a test for it. Use the `visibilitychange` event and `document.visibilityState`.
-- **Reduce motion.** Use the `prefers-reduced-motion: reduce` media query. Listen for changes too, because the setting can be switched while the page is open.
-- **Contrast.** The snow is white. Any white or light text placed directly on the page background may lose contrast where a flake passes behind it. Text on solid cards is not affected. TA-6's actual text colours are unknown.
-- **Tests in jsdom.** jsdom has no canvas 2D context and no real `matchMedia` or animation frames. Tests need these mocked. Keeping the flake maths in a pure module makes most of it testable without a canvas.
+  - Use a passive scroll listener.
+- **Tab hidden**: listen for `visibilitychange` and check `document.visibilityState`.
+- **Reduce motion**: use the `(prefers-reduced-motion: reduce)` media query, and react to its `change` event.
 
 ## Risks
 
-- The biggest is that TA-6 is missing. Every file path in the plan depends on it.
-- What "scrolling makes the snow faster and thicker" means is open. It could follow how far down the page the visitor is, or how fast they are scrolling. These give different behaviour (see questions).
-- Short pages, such as "Lost in the snow", may not scroll at all. There the snow stays at its calm level.
+- **Background colour conflict** (above). It is the biggest open point.
+- **Little visible area.** With opaque header, hero, cards and form, snow shows only in the gaps, even on a dark page.
+- **Short pages.** "Lost in the snow" may not scroll, so the snow stays at its calm level there.
+- **Overlap with the scroll-driven hero ticket** (out of scope here). It will probably also listen to scroll and change the Home hero. Keep the snow's scroll handling inside its own component so the two don't collide.
