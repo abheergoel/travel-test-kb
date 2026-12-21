@@ -23,10 +23,22 @@
 - **Global stubs for `matchMedia` and canvas `getContext` in `src/test/setup.ts`, handwritten.**
   - Why: every existing route test renders `Layout`, and jsdom lacks both. Handwritten stubs avoid a new dependency.
   - Set aside: `vitest-canvas-mock`.
+- **Flake opacity capped at 0.35, not 0.8.**
+  - Why: grey-blue on cream stands out far more than white on night-blue would. A low cap keeps the snow soft and page text well above AA contrast.
 - **The fade-in class is set through a ref, not React state.**
   - Why: no re-render of the layout.
 - **Explicit pause on `visibilitychange`, even though browsers throttle hidden tabs.**
   - Why: the ticket asks for it and for a test. It also resets the frame clock, so flakes don't jump when the tab is shown again.
 - **Device pixel ratio capped at 2.**
   - Why: it bounds the fill cost on dense phone screens, with no visible loss for soft dots.
-- **Background colour: not decided.** Two variants are planned, and the designer is asked to choose. It is a visible design choice, not an engineering one.
+- **Background colour: variant B, the designer's choice (Q5).**
+  - The page stays cream. The flakes use `--color-flake: var(--color-night-soft)` at opacity 0.15–0.35.
+  - Set aside: variant A, which would have made the page night-blue and recoloured TA-6's text, links and buttons.
+- **Flake colour taken from the existing palette.**
+  - Why: `--color-night-soft` is already the site's grey-blue, so no new palette colour is added.
+  - Set aside: a new lighter blue-grey palette entry. It can be added later if the designer wants a softer tone.
+- **Scroll intensity is based on how far down the page the visitor is (Q2).**
+  - Set aside: scroll speed with decay.
+- **Reduce motion shows no snow at all (Q4, read as "none").**
+  - Why: it fits both the answer and the ticket's criterion "a few still flakes or none". The canvas stays transparent and no loop starts.
+  - Set aside: 20 still flakes (the earlier assumption), and dropping reduced-motion handling, which would break two criteria. The reporter is asked to confirm.

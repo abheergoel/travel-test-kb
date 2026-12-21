@@ -1,6 +1,6 @@
 # Research: TA-18 Snowfall background across the website
 
-_Second run. On the first run TA-6 was missing. It has now landed in `travel-test-app/web/`, so this file is rewritten with real paths._
+_Third run. On the first run TA-6 was missing. It landed before the second run, and the paths below are real. This run adds the answers to questions 2–5 (see "Answers so far" at the end). The code facts have not changed._
 
 ## The app today (TA-6)
 
@@ -73,3 +73,17 @@ _Second run. On the first run TA-6 was missing. It has now landed in `travel-tes
 - **Little visible area.** With opaque header, hero, cards and form, snow shows only in the gaps, even on a dark page.
 - **Short pages.** "Lost in the snow" may not scroll, so the snow stays at its calm level there.
 - **Overlap with the scroll-driven hero ticket** (out of scope here). It will probably also listen to scroll and change the Home hero. Keep the snow's scroll handling inside its own component so the two don't collide.
+
+## Answers so far (Asha Verma, 2026-12-21)
+
+- **Q5, background: "B".** The page stays cream. Flakes are faint grey-blue, not white. No other colour roles change. This settles the biggest open point.
+- **Q2, what scroll means: "yeah".** The question offered two options, so a plain "yeah" doesn't strictly pick one. We read it as agreeing with the plan's stated assumption: the snow depends on how far down the page the visitor is. We won't ask again.
+- **Q3, contrast mitigations: "yes".** A text shadow or translucent panel is allowed if a check fails. With variant B this is unlikely to be needed. A rough estimate (to be checked by hand): a night-soft flake at 0.35 opacity on cream gives about #b2b6be behind text where it overlaps. Night text on that is about 7.8:1 and muted text about 5.5:1. Both pass AA (4.5:1).
+- **Q4, reduced motion: "no reduce motion feature".** This answer can be read two ways:
+  - "no snow at all when reduce motion is on" (one of the two options offered); or
+  - "don't build reduced-motion handling".
+  The second reading conflicts with two of the ticket's criteria (no snow moves with reduce motion on, and a test for it). The first reading fits them ("a few still flakes or none"). The plan uses the first reading and asks the reporter to confirm.
+
+## Colours available for the flakes
+
+- `--color-night-soft` (#2b3a5c) and `--color-night` (#14213d) are the grey-blue options in the palette (`tokens.css`). `--color-border` (#d9d4c7) is warm, not blue. The plan uses `--color-night-soft` at low opacity, so no new palette colour is needed.
