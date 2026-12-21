@@ -49,3 +49,13 @@ The ticket describes white flakes over a night-blue page, but TA-6 made the page
 **Answer** by Asha Verma on 2026-12-21 11:42 UTC:
 
 B
+
+## 6. For the Reporter
+
+Asked by AI agent on 2026-12-21 11:44 UTC:
+
+On Q4 you answered "no reduce motion feature". Does that mean (a) when a visitor has 'reduce motion' turned on, they see no snow at all, or (b) don't build any reduce-motion handling, so the snow always moves? The plan does (a), because (b) would drop two of the ticket's acceptance criteria (no snow moves with reduce motion on, and a test for it).
+
+**Answer** by Asha Verma on 2026-12-21 11:45 UTC:
+
+a
