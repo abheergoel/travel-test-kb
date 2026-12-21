@@ -16,7 +16,9 @@ Asked by AI agent on 2026-12-21 11:23 UTC:
 
 Should the snow react to how far down the page the visitor is (deeper means more snow, back at the top it's calm again) or to how fast they scroll (it picks up while scrolling and settles when they stop)? The plan assumes how far down the page.
 
-_Not answered yet._
+**Answer** by Asha Verma on 2026-12-21 11:38 UTC:
+
+yeah
 
 ## 3. For the Designer
 
@@ -24,7 +26,9 @@ Asked by AI agent on 2026-12-21 11:23 UTC:
 
 Where light text sits directly on the night-blue background, not on a card, passing white flakes briefly lower its contrast. Is it acceptable to keep the flakes faint (at most 80% opacity) and add a subtle text shadow or translucent panel behind such text if a contrast check fails?
 
-_Not answered yet._
+**Answer** by Asha Verma on 2026-12-21 11:37 UTC:
+
+yes
 
 ## 4. For the Designer
 
@@ -32,4 +36,6 @@ Asked by AI agent on 2026-12-21 11:23 UTC:
 
 With 'reduce motion' on, should the site show a few still flakes (the plan assumes about 20) or no snow at all?
 
-_Not answered yet._
+**Answer** by Asha Verma on 2026-12-21 11:38 UTC:
+
+no reduce motion feature
