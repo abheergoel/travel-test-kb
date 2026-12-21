@@ -39,3 +39,13 @@ With 'reduce motion' on, should the site show a few still flakes (the plan assum
 **Answer** by Asha Verma on 2026-12-21 11:38 UTC:
 
 no reduce motion feature
+
+## 5. Blocking, for the Designer
+
+Asked by AI agent on 2026-12-21 11:40 UTC:
+
+The ticket describes white flakes over a night-blue page, but TA-6 made the page background cream (snow), with night-blue only in the hero and footer, which would hide the snow. Should we (A) switch the whole page background to night-blue and recolour text, links and buttons on it to keep contrast, or (B) keep the cream page and use faint grey-blue flakes instead of white?
+
+**Answer** by Asha Verma on 2026-12-21 11:42 UTC:
+
+B
