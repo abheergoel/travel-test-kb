@@ -1,0 +1,24 @@
+# Decisions: TA-18
+
+- **One `<canvas>` with a `requestAnimationFrame` loop.**
+  - Why: it is cheapest per flake, scroll intensity is easy to vary, and it gives one clear place to pause.
+  - Set aside: CSS-animated DOM flakes, because hundreds of elements are heavier on phones and hard to speed up smoothly. Also a WebGL or particle library: a new dependency for little gain.
+- **Mounted once in the root layout, not per page.**
+  - Why: every page, including the not-found page, gets it, and it doesn't restart on navigation.
+  - Set aside: adding it to each page component.
+- **Pure engine module separate from the React component.**
+  - Why: sizes, speeds, budgets and scroll intensity can be tested without a canvas in jsdom.
+  - Set aside: all logic inside the component.
+- **"Thicker" means drawing more of a fixed pool (60% up to 100%).**
+  - Why: no allocation while scrolling, and frame time is steady.
+  - Set aside: adding and removing flakes as the visitor scrolls.
+- **Scroll intensity follows position on the page, smoothed.**
+  - Why: it matches "scrolling back up calms them again" most directly.
+  - Set aside: scroll speed (asked the reporter as a non-blocking question).
+- **Reduced motion shows about 20 still flakes.**
+  - Why: it keeps the winter look with no motion.
+  - Set aside: no snow at all. The ticket allows both, and switching is a one-line change.
+- **Explicit pause on `visibilitychange`, even though browsers throttle hidden tabs.**
+  - Why: the ticket asks for it and for a test. It also lets the frame clock reset, so flakes don't jump when the tab is shown again.
+- **Device pixel ratio capped at 2.**
+  - Why: it keeps the canvas fill cost bounded on high-density phones, with no visible loss for soft dots.
